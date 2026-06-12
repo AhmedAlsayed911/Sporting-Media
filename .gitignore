@@ -1,0 +1,20 @@
+## .NET Core / Visual Studio
+bin/
+obj/
+*.user
+*.suo
+.vs/
+[Dd]ebug/
+[Rr]elease/
+
+## Angular / NodeJS
+node_modules/
+dist/
+.angular/
+.vscode/
+
+## OS Metadata
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
