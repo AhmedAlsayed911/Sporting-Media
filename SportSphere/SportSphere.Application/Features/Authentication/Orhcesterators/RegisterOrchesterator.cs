@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -41,9 +41,11 @@ namespace SportSphere.Application.Features.Authentication.Orhcesterators
             try
             {
                 var result = await mediator.Send(new RegisterCommand { RegisterData = request.RegisterOrchesteratorData.RegisterData });
-                if (result.Success)
+                if (result.Success && result.Data != null)
                 {
-                    var profileCommand = request.RegisterOrchesteratorData.Profile.MapOnto(new AddProfileDto());
+                    var profileCommand = request.RegisterOrchesteratorData.Profile != null
+                        ? request.RegisterOrchesteratorData.Profile.MapOnto(new AddProfileDto())
+                        : new AddProfileDto();
 
                     profileCommand.UserId = result.Data.UserId;
                     var response = await mediator.Send(new AddProfileCommand { Profile = profileCommand });
@@ -89,15 +91,14 @@ namespace SportSphere.Application.Features.Authentication.Orhcesterators
                 else
                 {
                     //userManager.Users.Where(u => u.Id.Equals(result.Data.UserId)).ExecuteDelete();
-                    if (result.ErrorCode != ErrorCode.Conflict)
+                    if (result.ErrorCode != ErrorCode.Conflict && result.Data != null && !string.IsNullOrEmpty(result.Data.UserId))
                     {
-                        var user = userManager.Users.FirstOrDefault(u => u.Id.Equals(result.Data.UserId));
+                        var userId = result.Data.UserId;
+                        var user = userManager.Users.FirstOrDefault(u => u.Id == userId);
                         if (user != null)
                         {
-
                             var res = await userManager.DeleteAsync(user);
                         }
-
                     }
                 }
                 return ApiResponse<RegisterRetDto>.Error(ErrorCode.UnknownError, result.Message);
@@ -106,8 +107,7 @@ namespace SportSphere.Application.Features.Authentication.Orhcesterators
             }
             catch (Exception e)
             {
-
-                return ApiResponse<RegisterRetDto>.Error(ErrorCode.UnknownError, $"Unexpected error!");
+                return ApiResponse<RegisterRetDto>.Error(ErrorCode.UnknownError, $"Unexpected error: {e.Message} | Inner: {e.InnerException?.Message}");
             }
 
         }

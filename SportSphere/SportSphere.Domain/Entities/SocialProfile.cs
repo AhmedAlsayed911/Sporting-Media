@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -15,7 +15,6 @@ namespace SportSphere.Domain.Entities
         public string? Bio { get; set; }
         public string? Country { get; set; }
         public string? City { get; set; }
-        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public ApplicationUser User { get; set; } = null!;
         public ICollection<Post> Posts { get; set; } = new List<Post>();
         public ICollection<PostComment> PostComments { get; set; } = new List<PostComment>();

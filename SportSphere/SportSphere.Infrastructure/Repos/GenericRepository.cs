@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
@@ -51,16 +51,16 @@ namespace SportSphere.Infrastructure.Repos
             if (expression != null)
                 query = query.Where(expression);
 
-            return await query.FirstOrDefaultAsync(expression);
+            return await query.FirstOrDefaultAsync();
         }
         public async Task<T> GetFilteredFirstOrDefaultAsNoTrackingAsync(Expression<Func<T, bool>> expression)
         {
             IQueryable<T> query = _dbSet.Where(e => e.DeletedAt == null).AsNoTracking();
 
             if (expression != null)
-                query = query.Where(expression).AsNoTracking();
+                query = query.Where(expression);
 
-            return await query.FirstOrDefaultAsync(expression);
+            return await query.FirstOrDefaultAsync();
         }
 
 

@@ -4,8 +4,8 @@
 
 export const environment = {
   production: false,
-  // baseURL: "https://localhost:7212",
-  baseURL: "https://sporstsphere.runasp.net",
+  baseURL: "https://localhost:7212",
+  // baseURL: "https://sporstsphere.runasp.net",
   // ayhaga
 };
 

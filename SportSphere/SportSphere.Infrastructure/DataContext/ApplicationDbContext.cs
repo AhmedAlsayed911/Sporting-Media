@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection.Emit;
@@ -17,6 +17,8 @@ namespace SportSphere.Infrastructure.DataContext
         public DbSet<AthleteProfile> AthleteProfiles { get; set; } = null!;
         public DbSet<AthleteAchievement> AthleteAchievements { get; set; } = null!;
         public DbSet<Follow> Follows { get; set; } = null!;
+        public DbSet<Media> Medias { get; set; } = null!;
+        public DbSet<MediaFolder> MediaFolders { get; set; } = null!;
         public DbSet<Post> Posts { get; set; } = null!;
         public DbSet<PostComment> PostComments { get; set; } = null!;
         public DbSet<PostLike> PostLikes { get; set; } = null!;
